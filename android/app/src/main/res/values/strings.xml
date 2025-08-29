@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Auto Fix</string>
+    <string name="title_activity_main">Auto Fix</string>
+    <string name="package_name">com.yusuf.autofix</string>
+    <string name="custom_url_scheme">com.yusuf.autofix</string>
+</resources>
