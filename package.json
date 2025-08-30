@@ -2,8 +2,9 @@
   "name": "autofix",
   "version": "1.0.0",
   "description": "My Electron app using Capacitor and HTML/JS",
-  "main": "index.js",
+  "main": "main.js",
   "scripts": {
+    "start": "electron .",
     "ionic:serve": "live-server www",
     "desktop": "ionic build && electron electron.js",
     "build:desktop": "electron-builder",
@@ -24,5 +25,17 @@
   "dependencies": {
     "@capacitor/android": "^7.4.3",
     "@capacitor/ios": "^7.4.3"
+  },
+  "build": {
+    "files": [
+      "dist/**/*",
+      "main.js",
+      "index.html",
+      "package.json",
+       "www/**/*"
+    ],
+    "directories": {
+      "buildResources": "assets"
+    }
   }
 }

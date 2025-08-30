@@ -1,0 +1,6 @@
+{
+  "name": "autofix",
+  "version": "1.0.0",
+  "description": "My Capacitor + Electron desktop app",
+  "main": "main.js"
+}
