@@ -27,15 +27,27 @@
     "@capacitor/ios": "^7.4.3"
   },
   "build": {
+    "appId": "com.yusuf.autofix",
+    "productName": "Auto Fix",
     "files": [
       "dist/**/*",
       "main.js",
       "index.html",
       "package.json",
-       "www/**/*"
+      "www/**/*"
     ],
     "directories": {
-      "buildResources": "assets"
+      "output": "dist-new"
+    },
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
     }
   }
 }

@@ -6,9 +6,9 @@
     <title>Auto Fix - Vehicle Diagnostics Tool</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <style>
-        :root {
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+    :root {
             --primary: #4361ee;
             --secondary: #3f37c9;
             --success: #4cc9f0;
@@ -531,6 +531,112 @@
             outline: none;
             box-shadow: inset 3px 3px 6px #b8b9be, inset -3px -3px 6px #ffffff;
         }
+        /* Driver Guide Styles */
+.os-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+}
+
+.os-tab {
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow-light);
+}
+
+.os-tab.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: var(--shadow-inset);
+}
+
+.os-content {
+    display: none;
+}
+
+.os-content.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+.step {
+    background: var(--background);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-light);
+}
+
+.step-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.step-number {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: var(--gradient);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.driver-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.driver-card {
+    background: var(--background);
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: var(--shadow-light);
+    text-align: center;
+}
+
+.driver-card h4 {
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+.note {
+    background: #fff3cd;
+    color: #856404;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+    border-left: 4px solid #ffc107;
+}
+
+.warning {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+    border-left: 4px solid #dc3545;
+}
+
+.success {
+    background: #d4edda;
+    color: #155724;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+    border-left: 4px solid #28a745;
+}
 
         /* Troubleshooting Section */
         .troubleshooting-container {
@@ -664,6 +770,221 @@
             color: #adb5bd;
         }
 
+        /* Loader Styles */
+        .loader-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .circuit {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .circuit-line {
+            position: absolute;
+            border: 2px solid rgba(76, 201, 240, 0.3);
+            border-radius: 50%;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.7;
+                transform: scale(1.1);
+            }
+        }
+
+        .loader-container {
+            text-align: center;
+            z-index: 1000;
+            max-width: 500px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .loader-container .logo {
+            margin-bottom: 40px;
+        }
+
+        .loader-container .logo i {
+            font-size: 4rem;
+            color: #4cc9f0;
+            margin-bottom: 15px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-20px);
+            }
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .loader-container .logo h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #4cc9f0 0%, #4361ee 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .loader-container .logo p {
+            color: #adb5bd;
+            font-size: 1.1rem;
+        }
+
+        .vehicle-container {
+            position: relative;
+            margin: 30px 0;
+            height: 60px;
+        }
+
+        .vehicle {
+            position: absolute;
+            left: -40px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2.5rem;
+            color: #4cc9f0;
+            animation: drive 3s ease-in-out infinite;
+        }
+
+        @keyframes drive {
+            0% {
+                left: -40px;
+            }
+            100% {
+                left: calc(100% + 40px);
+            }
+        }
+
+        .road {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                #4cc9f0 20%, 
+                #4cc9f0 80%, 
+                transparent 100%);
+            animation: roadGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes roadGlow {
+            0%, 100% {
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .loading-text {
+            font-size: 1.2rem;
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .loading-dots::after {
+            content: '';
+            animation: dots 1.5s infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% {
+                content: '.';
+            }
+            40% {
+                content: '..';
+            }
+            60%, 100% {
+                content: '...';
+            }
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #4361ee 0%, #4cc9f0 100%);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.3s ease;
+            animation: progressPulse 1s infinite;
+        }
+
+        @keyframes progressPulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .status-text {
+            font-size: 0.9rem;
+            color: #adb5bd;
+            margin-bottom: 10px;
+        }
+
+        .message-container {
+            min-height: 20px;
+        }
+
+        .message {
+            font-size: 0.85rem;
+            color: #6c757d;
+            font-style: italic;
+        }
+
+        /* Fade out animation for loader */
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+            }
+        }
+
         /* Responsive Design */
         @media (max-width: 992px) {
             nav ul {
@@ -695,27 +1016,85 @@
             .options-container {
                 grid-template-columns: 1fr;
             }
+
+            .loader-container {
+                padding: 20px;
+                margin: 20px;
+            }
+
+            .loader-container .logo h1 {
+                font-size: 2rem;
+            }
+
+            .loader-container .logo i {
+                font-size: 3rem;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
-    <header>
+    <!-- Loader Overlay -->
+    <div id="loaderOverlay" class="loader-overlay">
+        <div class="circuit">
+            <div class="circuit-line" style="width: 200px; height: 200px; top: -100px; left: -50px; animation: pulse 4s ease-in-out infinite;"></div>
+            <div class="circuit-line" style="width: 150px; height: 150px; bottom: -75px; right: -30px; animation: pulse 5s ease-in-out infinite reverse;"></div>
+            <div class="circuit-line" style="width: 100px; height: 100px; top: 50%; left: 70%; animation: pulse 3s ease-in-out infinite;"></div>
+        </div>
+
+        <div class="loader-container">
+            <div class="logo">
+                <i class="fas fa-car"></i>
+                <h1>Auto Fix</h1>
+                <p>Vehicle Diagnostics Tool</p>
+            </div>
+
+            <div class="vehicle-container">
+                <div class="vehicle">
+                    <i class="fas fa-car-side"></i>
+                </div>
+                <div class="road"></div>
+            </div>
+
+            <div class="loading-text">
+                Initializing System<span class="loading-dots"></span>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <div class="status-text" id="statusText">
+                Checking requirements...
+            </div>
+
+            <div class="message-container">
+                <div class="message" id="message">
+                    Connecting to vehicle diagnostics interface
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application Content (initially hidden) -->
+    <div id="mainApp" style="display: none;">
+        <!-- Header -->
+        <header>
         <div class="container">
             <div class="header-content">
                 <div class="logo">
                     <i class="fas fa-car"></i>
                     <span>Auto Fix</span>
                 </div>
-                <nav>
-                    <ul>
-                        <li><a href="#" onclick="showSection('dashboard')"><i class="fas fa-home"></i> Dashboard</a></li>
-                        <li><a href="#" onclick="showSection('vehicles')"><i class="fas fa-car-side"></i> My Vehicles</a></li>
-                        <li><a href="#" onclick="showSection('troubleshooting')"><i class="fas fa-wrench"></i> Troubleshooting</a></li>
-                        <li><a href="#" onclick="showSection('mechanics')"><i class="fas fa-tools"></i> Mechanics</a></li>
-                        <li><a href="#" onclick="showSection('analytics')"><i class="fas fa-chart-line"></i> Analytics</a></li>
-                    </ul>
-                </nav>
+<nav>
+    <ul>
+        <li><a href="#" onclick="showSection('dashboard')"><i class="fas fa-home"></i> Dashboard</a></li>
+        <li><a href="#" onclick="showSection('vehicles')"><i class="fas fa-car-side"></i> My Vehicles</a></li>
+        <li><a href="#" onclick="showSection('troubleshooting')"><i class="fas fa-wrench"></i> Troubleshooting</a></li>
+        <li><a href="#" onclick="showSection('mechanics')"><i class="fas fa-tools"></i> Mechanics</a></li>
+        <li><a href="#" onclick="showSection('analytics')"><i class="fas fa-chart-line"></i> Analytics</a></li>
+        <li><a href="#" onclick="showSection('drivers')"><i class="fas fa-download"></i> Driver Guide</a></li>
+    </ul>
+</nav>
                 <div class="user-actions">
                     <button class="btn btn-outline"><i class="fas fa-bell"></i></button>
                     <button class="btn btn-outline" id="userButton" onclick="logout()"><i class="fas fa-user"></i> Login</button>
@@ -1112,7 +1491,298 @@
                     </div>
                 </div>
             </section>
+<!-- Driver Guide Section -->
+<section id="drivers" class="section">
+    <div class="dashboard-header">
+        <h1 class="dashboard-title">OBD-II Driver Installation Guide</h1>
+        <button class="btn btn-primary" onclick="showSection('dashboard')">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </button>
+    </div>
 
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">OBD-II Adapter Driver Installation</h2>
+            <div class="card-icon">
+                <i class="fas fa-download"></i>
+            </div>
+        </div>
+        <p>This guide will help you install drivers for your OBD-II adapter and check device permissions on your computer.</p>
+        
+        <div class="os-tabs">
+            <div class="os-tab active" onclick="showOS('windows')">Windows</div>
+            <div class="os-tab" onclick="showOS('mac')">macOS</div>
+            <div class="os-tab" onclick="showOS('linux')">Linux</div>
+        </div>
+        
+        <!-- Windows Guide -->
+        <div id="windows-content" class="os-content active">
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">1</div>
+                    <h3>Identify Your OBD-II Adapter Chipset</h3>
+                </div>
+                <p>First, determine which chipset your OBD-II adapter uses. Common chipsets include:</p>
+                <ul>
+                    <li><strong>FTDI</strong> (Future Technology Devices International)</li>
+                    <li><strong>Prolific</strong> (PL2303)</li>
+                    <li><strong>CH340</strong> / <strong>CH341</strong></li>
+                    <li><strong>CP210x</strong> (Silicon Labs)</li>
+                </ul>
+                <p>Check your adapter's documentation or manufacturer website to identify the chipset.</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">2</div>
+                    <h3>Download the Appropriate Drivers</h3>
+                </div>
+                <p>Download drivers for your specific chipset:</p>
+                
+                <div class="driver-links">
+                    <div class="driver-card">
+                        <h4>FTDI Drivers</h4>
+                        <p>For FTDI-based adapters</p>
+                        <button class="btn btn-primary" onclick="window.open('https://www.ftdichip.com/Drivers/VCP.htm', '_blank')">Download</button>
+                    </div>
+                    
+                    <div class="driver-card">
+                        <h4>Prolific Drivers</h4>
+                        <p>For PL2303-based adapters</p>
+                        <button class="btn btn-primary" onclick="window.open('https://www.prolific.com.tw/US/ShowProduct.aspx?p_id=225&pcid=41', '_blank')">Download</button>
+                    </div>
+                    
+                    <div class="driver-card">
+                        <h4>CH340/CH341 Drivers</h4>
+                        <p>For CH340/CH341-based adapters</p>
+                        <button class="btn btn-primary" onclick="window.open('https://www.wch.cn/downloads/CH341SER_ZIP.html', '_blank')">Download</button>
+                    </div>
+                    
+                    <div class="driver-card">
+                        <h4>CP210x Drivers</h4>
+                        <p>For CP210x-based adapters</p>
+                        <button class="btn btn-primary" onclick="window.open('https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers', '_blank')">Download</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">3</div>
+                    <h3>Install the Drivers</h3>
+                </div>
+                <p>After downloading the appropriate drivers:</p>
+                <ol>
+                    <li>Run the installer executable</li>
+                    <li>Follow the installation wizard prompts</li>
+                    <li>Restart your computer if prompted</li>
+                </ol>
+                <div class="note">
+                    <p><strong>Note:</strong> Some older adapters may require specific driver versions. If you have issues, try searching for your specific adapter model along with "drivers".</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">4</div>
+                    <h3>Check Device Manager for Restrictions</h3>
+                </div>
+                <p>To verify your adapter is properly installed and check for restrictions:</p>
+                <ol>
+                    <li>Press <kbd>Windows</kbd> + <kbd>X</kbd> and select "Device Manager"</li>
+                    <li>Expand the "Ports (COM & LPT)" section</li>
+                    <li>Look for your OBD-II adapter (it may appear as USB Serial Port, USB Serial Converter, or similar)</li>
+                    <li>If you see a yellow exclamation mark, there's a driver issue</li>
+                </ol>
+                
+                <div class="warning">
+                    <p><strong>If you see a yellow exclamation mark:</strong></p>
+                    <ol>
+                        <li>Right-click on the device and select "Properties"</li>
+                        <li>Check the "Device status" for error information</li>
+                        <li>You may need to update or reinstall drivers</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">5</div>
+                    <h3>Check App Permissions</h3>
+                </div>
+                <p>For desktop apps to access serial ports:</p>
+                <ol>
+                    <li>Ensure your app has necessary permissions</li>
+                    <li>If using a browser-based app, check browser permissions</li>
+                    <li>In Chrome/Edge, go to Settings > Privacy and security > Site settings > Serial ports</li>
+                    <li>Ensure the site has permission to access serial ports</li>
+                </ol>
+                
+                <div class="note">
+                    <p><strong>Note:</strong> Some desktop apps (like Electron apps) may require special configuration to access serial ports. Check your app's documentation for specific instructions.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- macOS Guide -->
+        <div id="mac-content" class="os-content">
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">1</div>
+                    <h3>macOS Driver Installation</h3>
+                </div>
+                <p>Most modern OBD-II adapters work with macOS without additional drivers, but some may require them:</p>
+                
+                <div class="driver-links">
+                    <div class="driver-card">
+                        <h4>FTDI Drivers</h4>
+                        <p>For FTDI-based adapters</p>
+                        <button class="btn btn-primary" onclick="window.open('https://www.ftdichip.com/Drivers/VCP.htm', '_blank')">Download</button>
+                    </div>
+                    
+                    <div class="driver-card">
+                        <h4>Prolific Drivers</h4>
+                        <p>For PL2303-based adapters</p>
+                        <button class="btn btn-primary" onclick="window.open('https://www.prolific.com.tw/US/ShowProduct.aspx?p_id=225&pcid=41', '_blank')">Download</button>
+                    </div>
+                    
+                    <div class="driver-card">
+                        <h4>CH340/CH341 Drivers</h4>
+                        <p>For CH340/CH341-based adapters</p>
+                        <button class="btn btn-primary" onclick="window.open('https://www.wch.cn/downloads/CH341SER_MAC_ZIP.html', '_blank')">Download</button>
+                    </div>
+                    
+                    <div class="driver-card">
+                        <h4>CP210x Drivers</h4>
+                        <p>For CP210x-based adapters</p>
+                        <button class="btn btn-primary" onclick="window.open('https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers', '_blank')">Download</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">2</div>
+                    <h3>Check System Information</h3>
+                </div>
+                <p>To verify your adapter is recognized:</p>
+                <ol>
+                    <li>Click the Apple menu and select "About This Mac"</li>
+                    <li>Click "System Report"</li>
+                    <li>Under Hardware, select "USB"</li>
+                    <li>Look for your OBD-II adapter in the USB device list</li>
+                </ol>
+            </div>
+            
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">3</div>
+                    <h3>Security & Privacy Settings</h3>
+                </div>
+                <p>macOS may block unrecognized drivers:</p>
+                <ol>
+                    <li>Go to System Preferences > Security & Privacy</li>
+                    <li>Click the General tab</li>
+                    <li>If prompted, click "Allow" for any system extensions from your driver vendor</li>
+                    <li>You may need to restart your Mac after allowing extensions</li>
+                </ol>
+            </div>
+        </div>
+        
+        <!-- Linux Guide -->
+        <div id="linux-content" class="os-content">
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">1</div>
+                    <h3>Linux Driver Installation</h3>
+                </div>
+                <p>Most Linux distributions include drivers for common OBD-II adapters by default.</p>
+                
+                <div class="note">
+                    <p><strong>Note:</strong> You may need to install additional packages for some adapters:</p>
+                    <ul>
+                        <li>For FTDI devices: <code>sudo apt install libftdi1</code></li>
+                        <li>For Prolific devices: Most kernels have built-in support</li>
+                        <li>For CH340/CH341: Supported in kernel versions 3.4+</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">2</div>
+                    <h3>Check Device Recognition</h3>
+                </div>
+                <p>To check if your adapter is recognized:</p>
+                <ol>
+                    <li>Open a terminal</li>
+                    <li>Run <code>lsusb</code> to list USB devices</li>
+                    <li>Look for your OBD-II adapter in the list</li>
+                    <li>Run <code>dmesg | grep tty</code> to see serial devices</li>
+                </ol>
+            </div>
+            
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">3</div>
+                    <h3>Permission Configuration</h3>
+                </div>
+                <p>You may need to add your user to the dialout group to access serial ports:</p>
+                <ol>
+                    <li>Run <code>sudo usermod -a -G dialout $USER</code></li>
+                    <li>Log out and log back in for changes to take effect</li>
+                    <li>Alternatively, adjust permissions with udev rules for persistent access</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">!</div>
+                <h3>Troubleshooting Common Issues</h3>
+            </div>
+            
+            <div class="warning">
+                <h4>Driver Installation Fails</h4>
+                <ul>
+                    <li>Try downloading drivers directly from the manufacturer website</li>
+                    <li>Check if your adapter requires specific driver versions</li>
+                    <li>Disconnect the adapter during installation, then reconnect after</li>
+                </ul>
+            </div>
+            
+            <div class="warning">
+                <h4>Adapter Not Recognized</h4>
+                <ul>
+                    <li>Try a different USB port</li>
+                    <li>Test with a different USB cable</li>
+                    <li>Check if the adapter works on another computer</li>
+                </ul>
+            </div>
+            
+            <div class="warning">
+                <h4>App Can't Access Serial Port</h4>
+                <ul>
+                    <li>Check app permissions</li>
+                    <li>Ensure no other application is using the serial port</li>
+                    <li>Try running the app as administrator (Windows) or with sudo (Linux)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="success">
+            <h4>Verifying Successful Installation</h4>
+            <p>To verify your OBD-II adapter is working correctly:</p>
+            <ol>
+                <li>Connect the adapter to your computer</li>
+                <li>Connect the adapter to your vehicle's OBD-II port (with ignition on)</li>
+                <li>Open your diagnostics software</li>
+                <li>Try to establish a connection</li>
+                <li>If successful, you should be able to read vehicle data</li>
+            </ol>
+        </div>
+    </div>
+</section>
             <!-- Analytics Section -->
             <section id="analytics" class="section">
                 <div class="dashboard-header">
@@ -1278,7 +1948,34 @@
                 }
             }
         };
-
+        // OS Tab Navigation
+function showOS(os) {
+    // Hide all OS content
+    document.querySelectorAll('.os-content').forEach(content => {
+        content.classList.remove('active');
+    });
+    
+    // Deactivate all tabs
+    document.querySelectorAll('.os-tab').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    
+    // Show selected OS content
+    document.getElementById(os + '-content').classList.add('active');
+    
+    // Activate selected tab
+    event.currentTarget.classList.add('active');
+}
+// Connect to vehicle
+function connectToVehicle() {
+    if (!('serial' in navigator)) {
+        alert('Web Serial API not supported in your browser. Please check the driver guide for installation instructions.');
+        showSection('drivers');
+        return;
+    }
+    
+    // Your existing connection code here
+}
         // Web Serial API variables
         let port = null;
         let reader = null;
@@ -2025,6 +2722,49 @@
 
         // Initialize the application when the page loads
         window.onload = initApp;
+        // Simulate loading progress and then transition to main app
+        function simulateLoading() {
+            const progressBar = document.getElementById('progressBar');
+            const statusText = document.getElementById('statusText');
+            const message = document.getElementById('message');
+            let progress = 0;
+
+            const interval = setInterval(() => {
+                progress += Math.random() * 10; // Increment progress randomly
+                if (progress > 100) progress = 100;
+                progressBar.style.width = progress + '%';
+
+                if (progress < 30) {
+                    statusText.textContent = 'Checking requirements...';
+                    message.textContent = 'Connecting to vehicle diagnostics interface';
+                } else if (progress < 60) {
+                    statusText.textContent = 'Loading modules...';
+                    message.textContent = 'Initializing sensors and interfaces';
+                } else if (progress < 90) {
+                    statusText.textContent = 'Finalizing setup...';
+                    message.textContent = 'Almost ready to diagnose your vehicle';
+                } else {
+                    statusText.textContent = 'Ready!';
+                    message.textContent = 'Starting application...';
+                }
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    // Fade out loader overlay
+                    const loaderOverlay = document.getElementById('loaderOverlay');
+                    loaderOverlay.style.animation = 'fadeOut 1s forwards';
+                    setTimeout(() => {
+                        loaderOverlay.style.display = 'none';
+                        document.getElementById('mainApp').style.display = 'block';
+                    }, 1000);
+                }
+            }, 300);
+        }
+
+        window.onload = () => {
+            initApp();
+            simulateLoading();
+        };
     </script>
 </body>
 </html>
